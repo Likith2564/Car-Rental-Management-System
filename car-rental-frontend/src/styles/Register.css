@@ -1,0 +1,183 @@
+/* 1) Google font import */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap');
+
+/* Background & general */
+.register-bg {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  position: relative;
+  min-height: 100vh;
+  color: #fff;
+  overflow: hidden;
+  background: linear-gradient(135deg, #071025 0%, #081828 50%, #071025 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated subtle gradient layer */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(120deg, rgba(3,10,20,0.6) 0%, rgba(0,40,70,0.55) 50%, rgba(5,12,24,0.6) 100%);
+  animation: shift 14s linear infinite;
+  filter: contrast(1.1) saturate(1.05);
+}
+
+@keyframes shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Grid layout */
+.register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  z-index: 5;
+  padding: 2rem;
+}
+
+.register-left {
+  display: none;
+}
+@media(min-width: 1024px) {
+  .register-left { display: block; }
+}
+
+.register-left-card {
+  padding: 2rem;
+}
+
+.car-avatar {
+  width: 64px;
+  margin-bottom: 1rem;
+}
+
+.register-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  color: #eaf6ff;
+  margin-bottom: 0.5rem;
+}
+
+.register-subtitle {
+  color: rgba(230,240,255,0.85);
+}
+
+/* Hero image */
+.hero-img-container {
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+.hero-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  opacity: 0.95;
+  transition: transform 0.6s ease;
+}
+.hero-img:hover { transform: scale(1.03); }
+
+/* Right form */
+.register-form-card {
+  padding: 2rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: linear-gradient(135deg, rgba(8,16,28,0.55), rgba(6,10,20,0.45));
+  box-shadow: 0 8px 30px rgba(2,8,20,0.6);
+}
+
+/* Titles */
+.register-form-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #eaf6ff;
+}
+
+/* Floating blurry car images */
+.car-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.85;
+  filter: blur(8px) brightness(0.9) saturate(1.05);
+  transform-origin: center;
+}
+.car-float img { display: block; width: 420px; height: auto; border-radius: 12px; }
+
+/* individual car animations */
+.car-float-a { top: 8%; left: -10%; animation: floatA 14s ease-in-out infinite; }
+.car-float-b { top: 20%; right: -12%; animation: floatB 16s ease-in-out infinite; }
+.car-float-c { bottom: 18%; left: -6%; animation: floatC 18s ease-in-out infinite; }
+.car-float-d { bottom: 6%; right: -8%; animation: floatD 20s ease-in-out infinite; }
+
+@keyframes floatA {
+  0% { transform: translate(0,0) scale(0.92) rotate(-3deg); opacity: 0.95; }
+  50% { transform: translate(36px,12px) scale(1.02) rotate(2deg); opacity: 0.75; }
+  100% { transform: translate(0,0) scale(0.92) rotate(-3deg); opacity: 0.95; }
+}
+@keyframes floatB {
+  0% { transform: translate(0,0) scale(0.9) rotate(5deg); opacity: 0.9; }
+  50% { transform: translate(-44px,-8px) scale(1.06) rotate(-2deg); opacity: 0.72; }
+  100% { transform: translate(0,0) scale(0.9) rotate(5deg); opacity: 0.9; }
+}
+@keyframes floatC {
+  0% { transform: translate(0,0) scale(0.86) rotate(-6deg); opacity: 0.9; }
+  50% { transform: translate(18px,-26px) scale(1.03) rotate(5deg); opacity: 0.7; }
+  100% { transform: translate(0,0) scale(0.86) rotate(-6deg); opacity: 0.9; }
+}
+@keyframes floatD {
+  0% { transform: translate(0,0) scale(0.9) rotate(3deg); opacity: 0.92; }
+  50% { transform: translate(-20px,18px) scale(1.04) rotate(-4deg); opacity: 0.74; }
+  100% { transform: translate(0,0) scale(0.9) rotate(3deg); opacity: 0.92; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .register-grid { grid-template-columns: 1fr; }
+  .car-float img { width: 320px; }
+  .car-float-a, .car-float-c { display: none; }
+}
+@media (max-width: 600px) { .car-float img { width: 220px; } }
+
+/* Submit button animation - improved text visibility */
+.register-submit-btn {
+  font-weight: 800; /* bolder text */
+  color: #ffffff; /* make text fully white */
+  text-transform: none;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, rgba(0,110,190,0.95), rgba(0,160,200,0.95));
+  box-shadow: 0 12px 30px rgba(0,140,255,0.18);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.2s ease;
+}
+.register-submit-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0,160,255,0.28);
+  color: #ffffff; /* ensure text stays white on hover */
+}
+
+/* Loading spinner */
+.register-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -12px;
+  margin-left: -12px;
+}
+
+/* Sign-in link */
+.register-signin {
+  text-align: center;
+  margin-top: 1rem;
+}
+.register-signin a {
+  color: #d7f3ff;
+  font-weight: 600;
+  text-decoration: underline;
+}

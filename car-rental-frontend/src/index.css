@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Futuristic headline font */
+
+/* Smooth font rendering */
+html, body, #root {
+  height: 100%;
+}
+
+/* Animated gradient utility (used on auth pages) */
+.bg-animated-gradient {
+  background: linear-gradient(-45deg, #0ea5e9, #22d3ee, #7c3aed, #f472b6);
+  background-size: 400% 400%;
+  animation: gradient-x 16s ease infinite;
+}
+
+/* Glass effect card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .glass-card {
+  background: rgba(17, 24, 39, 0.35);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+/* === Animated carbon gradient + glass + floating cars === */
+
+
+
+/* Smooth gradient shift */
+@keyframes bgShift {
+  0% { transform: translate3d(0,0,0) rotate(0deg); }
+  50% { transform: translate3d(-2%, -1%, 0) rotate(1deg); }
+  100% { transform: translate3d(0,0,0) rotate(0deg); }
+}
+
+/* Float + drift for images */
+@keyframes floatDriftA {
+  0% { transform: translate(-10%, -6%) scale(1.05); opacity: 0.35; }
+  50% { transform: translate(6%, 2%) scale(1.12); opacity: 0.5; }
+  100% { transform: translate(-10%, -6%) scale(1.05); opacity: 0.35; }
+}
+
+@keyframes floatDriftB {
+  0% { transform: translate(8%, 10%) scale(1.08); opacity: 0.35; }
+  50% { transform: translate(-6%, 0%) scale(1.16); opacity: 0.5; }
+  100% { transform: translate(8%, 10%) scale(1.08); opacity: 0.35; }
+}
+
+/* Full-screen animated background */
+.animated-bg {
+  background: radial-gradient(1200px 800px at 10% 10%, #0e1522 0%, #0a0f18 35%, #070b12 60%, #05080d 100%);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Carbon blue/black animated overlay */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 250deg,
+    rgba(5, 12, 20, 0.95),
+    rgba(15, 35, 60, 0.92),
+    rgba(10, 25, 45, 0.96),
+    rgba(5, 10, 18, 0.97),
+    rgba(5, 12, 20, 0.95)
+  );
+  animation: bgShift 26s ease-in-out infinite;
+  filter: saturate(110%) contrast(105%);
+  z-index: 0;
+}
+
+/* Glassmorphic card */
+.glass-card {
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  background: linear-gradient(
+      to bottom right,
+      rgba(255, 255, 255, 0.06),
+      rgba(200, 220, 255, 0.04)
+    );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 80px rgba(0, 40, 90, 0.45),
+    inset 0 0 24px rgba(255, 255, 255, 0.06);
+}
+
+/* Floating car layers (blurry, subtle) */
+.car-float {
+  position: absolute;
+  z-index: 1;
+  filter: blur(10px) saturate(105%) brightness(0.8);
+  pointer-events: none;
+  mix-blend-mode: lighten;
+  opacity: 0.35;
+}
+
+.car-float img {
+  width: 60vw;
+  max-width: 1200px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 36px;
+  box-shadow: 0 40px 140px rgba(0, 140, 220, 0.15);
+}
+
+/* Each has different start position + animation for a parallax vibe */
+.car-float-a { top: -8%; left: -12%; animation: floatDriftA 28s ease-in-out infinite; }
+.car-float-b { bottom: -10%; right: -12%; animation: floatDriftB 32s ease-in-out infinite; }
+.car-float-c { top: 35%; left: -18%; animation: floatDriftB 34s ease-in-out infinite; }
+.car-float-d { bottom: 25%; right: -16%; animation: floatDriftA 30s ease-in-out infinite; }
+
+/* Responsive tweaks (reduce image size on small screens) */
+@media (max-width: 900px) {
+  .car-float img { width: 90vw; border-radius: 24px; }
+  .car-float-a { top: -14%; left: -25%; }
+  .car-float-b { bottom: -18%; right: -22%; }
+  .car-float-c { top: 40%; left: -30%; }
+  .car-float-d { bottom: 20%; right: -28%; }
+}

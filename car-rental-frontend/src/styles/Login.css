@@ -1,0 +1,126 @@
+/* src/styles/Login.css */
+
+/* 1) @import must be first (Vite/PostCSS) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap');
+
+/* Background animation & glass styles */
+.animated-bg {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg, #071025 0%, #081828 50%, #071025 100%);
+  position: relative;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* subtle animated gradient layer */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(120deg, rgba(3,10,20,0.6) 0%, rgba(0,40,70,0.55) 50%, rgba(5,12,24,0.6) 100%);
+  animation: shift 14s linear infinite;
+  filter: contrast(1.05) saturate(1.03);
+  background-size: 300% 300%;
+}
+
+@keyframes shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* glass card */
+.glass-card {
+  backdrop-filter: blur(6px) saturate(1.05);
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  background: linear-gradient(135deg, rgba(18, 25, 35, 0.55), rgba(8, 12, 18, 0.35));
+  box-shadow: 0 8px 30px rgba(2,8,20,0.6);
+}
+
+/* floaty blurred car images (reduced blur for crisper visuals) */
+.car-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: blur(1px) brightness(0.95) saturate(1.04);
+  transform-origin: center;
+}
+.car-float img { display: block; width: 420px; height: auto; border-radius: 12px; }
+
+/* individual positions + animations */
+.car-float-a { top: 8%; left: -10%; animation: floatA 14s ease-in-out infinite; }
+.car-float-b { top: 20%; right: -12%; animation: floatB 16s ease-in-out infinite; }
+.car-float-c { bottom: 18%; left: -6%; animation: floatC 18s ease-in-out infinite; }
+.car-float-d { bottom: 6%; right: -8%; animation: floatD 20s ease-in-out infinite; }
+
+@keyframes floatA {
+  0% { transform: translate(0,0) scale(0.92) rotate(-3deg); opacity: 0.95; }
+  50% { transform: translate(36px,12px) scale(1.02) rotate(2deg); opacity: 0.76; }
+  100% { transform: translate(0,0) scale(0.92) rotate(-3deg); opacity: 0.95; }
+}
+@keyframes floatB {
+  0% { transform: translate(0,0) scale(0.9) rotate(5deg); opacity: 0.9; }
+  50% { transform: translate(-44px,-8px) scale(1.06) rotate(-2deg); opacity: 0.72; }
+  100% { transform: translate(0,0) scale(0.9) rotate(5deg); opacity: 0.9; }
+}
+@keyframes floatC {
+  0% { transform: translate(0,0) scale(0.86) rotate(-6deg); opacity: 0.9; }
+  50% { transform: translate(18px,-26px) scale(1.03) rotate(5deg); opacity: 0.7; }
+  100% { transform: translate(0,0) scale(0.86) rotate(-6deg); opacity: 0.9; }
+}
+@keyframes floatD {
+  0% { transform: translate(0,0) scale(0.9) rotate(3deg); opacity: 0.92; }
+  50% { transform: translate(-20px,18px) scale(1.04) rotate(-4deg); opacity: 0.74; }
+  100% { transform: translate(0,0) scale(0.9) rotate(3deg); opacity: 0.92; }
+}
+
+/* responsive image scaling so it doesn't overflow tiny screens */
+@media (max-width: 900px) {
+  .car-float img { width: 320px; }
+  .car-float-a { display: none; }
+  .car-float-c { display: none; }
+}
+
+/* small-screen style tweaks */
+@media (max-width: 600px) {
+  .car-float img { width: 220px; }
+  .bg-layer { filter: blur(0.6px); }
+}
+
+/* link style override to match glass look */
+a { color: #c8f4ff; font-weight: 600; }
+
+/* CTA button animation + glow */
+.cta-btn {
+  animation: subtlePulse 4s infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 40px rgba(0,140,255,0.20), inset 0 0 12px rgba(255,255,255,0.04);
+}
+
+@keyframes subtlePulse {
+  0% { box-shadow: 0 6px 18px rgba(0,110,220,0.08); }
+  50% { box-shadow: 0 8px 32px rgba(0,110,220,0.12); transform: translateY(-1px); }
+  100% { box-shadow: 0 6px 18px rgba(0,110,220,0.08); transform: translateY(0); }
+}
+
+/* avatar / hero icon tiny animation */
+.hero-avatar {
+  animation: avatarPop 2.6s ease-in-out infinite;
+}
+
+@keyframes avatarPop {
+  0% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  50% { transform: scale(1.03); box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
+  100% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+}
+
+/* keep captions / tagline readable */
+.glass-card h4, .glass-card h5, .glass-card p {
+  color: rgba(240,248,255,0.94);
+}
